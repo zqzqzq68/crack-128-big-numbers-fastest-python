@@ -259,9 +259,11 @@ def factor_line(n):
 
 
 def main():
-    names = os.listdir("/input")
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    names = os.listdir(input_dir)
     name = names[0]
-    with open("/input/" + name, "rb") as fh:
+    with open(os.path.join(input_dir, name), "rb") as fh:
         data = fh.read().split()
     count = int(data[0])
     cache = {}
@@ -274,7 +276,7 @@ def main():
             cache[value] = line
         lines.append(line)
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open("/output/" + out_name, "w") as fh:
+    with open(os.path.join(output_dir, out_name), "w") as fh:
         fh.write("\n".join(lines))
         fh.write("\n")
 
